@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="af">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inlog — AccessHub</title>
+  <title>Login — AccessHub</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="form-page">
 
-<a href="#main-content" class="skip-link">Spring na hoofinhoud</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <header role="banner">
   <div class="header-inner">
-    <a href="../index.html" class="site-logo" aria-label="Terug na AccessHub tuisblad">
+    <a href="../index.html" class="site-logo" aria-label="Back to AccessHub home">
       <span aria-hidden="true">♿</span>
       <span class="logo-text">AccessHub</span>
     </a>
@@ -21,42 +21,38 @@
 
 <main id="main-content" class="form-container" role="main">
   <div class="form-box">
-    <h1 class="form-title">🔑 Inlog</h1>
-    <p class="form-sub">Meld aan om inhoud op te laai vir ander gebruikers.</p>
+    <h1 class="form-title">🔑 Login</h1>
+    <p class="form-sub">Sign in to upload content for other users to download.</p>
 
     <div id="form-msg" class="form-message" role="alert" aria-live="polite"></div>
 
     <form id="login-form" novalidate>
       <div class="form-group">
-        <label for="email" class="form-label">E-pos adres</label>
+        <label for="email" class="form-label">Email address</label>
         <input type="email" id="email" class="form-input" required
                autocomplete="email" aria-required="true"
-               placeholder="jou@epos.com">
+               placeholder="you@email.com">
       </div>
 
       <div class="form-group">
-        <label for="password" class="form-label">Wagwoord</label>
+        <label for="password" class="form-label">Password</label>
         <input type="password" id="password" class="form-input" required
                autocomplete="current-password" aria-required="true"
-               placeholder="Jou wagwoord">
+               placeholder="Your password">
       </div>
 
-      <button type="submit" class="form-submit" id="submit-btn">
-        Meld Aan
-      </button>
+      <button type="submit" class="form-submit" id="submit-btn">Sign In</button>
     </form>
 
     <div class="form-footer">
-      Nog geen rekening? <a href="register.html">Registreer hier</a>
+      No account yet? <a href="register.html">Register here</a>
     </div>
   </div>
 </main>
 
 <footer role="contentinfo">
   <div class="container footer-inner">
-    <p class="footer-links">
-      <a href="../index.html">← Terug na tuis</a>
-    </p>
+    <p class="footer-links"><a href="../index.html">← Back to home</a></p>
   </div>
 </footer>
 
@@ -70,25 +66,24 @@ document.getElementById('login-form').addEventListener('submit', function(e) {
   const btn      = document.getElementById('submit-btn');
 
   if (!email || !password) {
-    msg.textContent = 'Vul asseblief alle velde in.';
+    msg.textContent = 'Please fill in all fields.';
     msg.className = 'form-message error';
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = 'Besig...';
+  btn.textContent = 'Signing in...';
 
   const result = Auth.login(email, password);
-
   if (result.ok) {
-    msg.textContent = '✅ Suksesvol aangemeld! Jy word aangestuur...';
+    msg.textContent = '✅ Signed in successfully! Redirecting...';
     msg.className = 'form-message success';
     setTimeout(() => { window.location.href = 'upload.html'; }, 1200);
   } else {
     msg.textContent = '❌ ' + result.msg;
     msg.className = 'form-message error';
     btn.disabled = false;
-    btn.textContent = 'Meld Aan';
+    btn.textContent = 'Sign In';
   }
 });
 </script>

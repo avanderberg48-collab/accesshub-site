@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="af">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laai Op — AccessHub</title>
+  <title>Upload Content — AccessHub</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="form-page">
 
-<a href="#main-content" class="skip-link">Spring na hoofinhoud</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <header role="banner">
   <div class="header-inner">
-    <a href="../index.html" class="site-logo" aria-label="Terug na tuisblad">
+    <a href="../index.html" class="site-logo" aria-label="Back to home">
       <span aria-hidden="true">♿</span>
       <span class="logo-text">AccessHub</span>
     </a>
-    <nav role="navigation" aria-label="Hoofnavigasie">
+    <nav role="navigation" aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a href="../index.html" class="nav-link">🏠 Tuis</a></li>
-        <li><a href="#" class="nav-link" id="logout-btn">🚪 Uitlog</a></li>
+        <li><a href="../index.html" class="nav-link">🏠 Home</a></li>
+        <li><a href="#" class="nav-link" id="logout-btn">🚪 Logout</a></li>
       </ul>
     </nav>
   </div>
@@ -27,82 +27,83 @@
 
 <main id="main-content" class="form-container" role="main">
   <div class="form-box" style="max-width:560px">
-    <h1 class="form-title">⬆ Laai Inhoud Op</h1>
-    <p class="form-sub" id="welcome-msg">Welkom! Laai apps, musiek, e-boeke of speletjies op vir die gemeenskap.</p>
+    <h1 class="form-title">⬆ Upload Content</h1>
+    <p class="form-sub" id="welcome-msg">Upload apps, music, e-books or games for the community to download.</p>
 
     <div id="form-msg" class="form-message" role="alert" aria-live="polite"></div>
 
     <form id="upload-form" novalidate>
+
       <div class="form-group">
-        <label for="content-title" class="form-label">Titel</label>
+        <label for="content-title" class="form-label">Title</label>
         <input type="text" id="content-title" class="form-input" required
-               aria-required="true" placeholder="Naam van jou app/musiek/e-boek">
+               aria-required="true" placeholder="Name of your app, music, e-book...">
       </div>
 
       <div class="form-group">
-        <label for="content-category" class="form-label">Kategorie</label>
+        <label for="content-category" class="form-label">Category</label>
         <select id="content-category" class="form-select" aria-required="true">
-          <option value="">— Kies 'n kategorie —</option>
+          <option value="">— Choose a category —</option>
           <option value="apps">📱 App</option>
-          <option value="games">🎮 Speletjie</option>
-          <option value="music">🎵 Musiek</option>
-          <option value="ebooks">📚 E-Boek</option>
+          <option value="games">🎮 Game</option>
+          <option value="music">🎵 Music</option>
+          <option value="ebooks">📚 E-Book</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label for="content-desc" class="form-label">Beskrywing</label>
+        <label for="content-desc" class="form-label">Description</label>
         <textarea id="content-desc" class="form-textarea" required
                   aria-required="true"
-                  placeholder="Beskryf wat jou inhoud doen en vir wie dit is..."></textarea>
+                  placeholder="Describe what your content does and who it is for..."></textarea>
       </div>
 
       <div class="form-group">
-        <label for="content-url" class="form-label">Aflaai Skakel (URL)</label>
+        <label for="content-url" class="form-label">Download Link (URL)</label>
         <input type="url" id="content-url" class="form-input" required
                aria-required="true"
-               placeholder="https://github.com/jou/releases/download/...">
+               placeholder="https://github.com/you/releases/download/...">
         <small style="color:#888;font-size:0.8rem;display:block;margin-top:4px;">
-          Laai jou lêer op GitHub Releases of Google Drive en plak die direkte skakel hier.
+          Upload your file to GitHub Releases or Google Drive and paste the direct link here.
         </small>
       </div>
 
       <div class="form-group">
-        <label for="content-version" class="form-label">Weergawe (opsioneel)</label>
+        <label for="content-version" class="form-label">Version (optional)</label>
         <input type="text" id="content-version" class="form-input"
-               placeholder="bv. v1.0, v2.3">
+               placeholder="e.g. v1.0, v2.3">
+      </div>
+
+      <div class="form-group">
+        <label for="content-icon" class="form-label">Icon emoji (optional)</label>
+        <input type="text" id="content-icon" class="form-input"
+               placeholder="e.g. 📱 🎮 🎵 📚 🎧" maxlength="4">
       </div>
 
       <button type="submit" class="form-submit" id="submit-btn">
-        ⬆ Stuur Inhoud In
+        ⬆ Submit Content
       </button>
     </form>
 
-    <div class="form-footer" style="margin-top:24px">
-      <p>Jou inhoud sal by die tuisblad vertoon word sodra dit goedgekeur is.</p>
-    </div>
+    <div id="my-uploads" style="margin-top:36px"></div>
   </div>
 </main>
 
 <footer role="contentinfo">
   <div class="container footer-inner">
-    <p class="footer-links">
-      <a href="../index.html">← Terug na tuis</a>
-    </p>
+    <p class="footer-links"><a href="../index.html">← Back to home</a></p>
   </div>
 </footer>
 
 <script src="../js/app.js"></script>
 <script>
-// Check login
+// Redirect if not logged in
 const session = Auth.getSession();
-if (!session) {
-  window.location.href = 'login.html';
-}
+if (!session) { window.location.href = 'login.html'; }
 
 // Welcome message
 const wm = document.getElementById('welcome-msg');
-if (session && wm) wm.textContent = 'Welkom, ' + session.name + '! Laai inhoud op vir die gemeenskap.';
+if (session && wm) wm.textContent = 'Welcome, ' + session.name + '! Upload content for the community to download.';
 
 // Logout
 document.getElementById('logout-btn').addEventListener('click', function(e) {
@@ -111,7 +112,38 @@ document.getElementById('logout-btn').addEventListener('click', function(e) {
   window.location.href = '../index.html';
 });
 
-// Submit
+// Show this user's existing uploads
+function showMyUploads() {
+  const all = JSON.parse(localStorage.getItem('accesshub_uploads') || '[]');
+  const mine = all.filter(u => u.uploader === session.name);
+  const box = document.getElementById('my-uploads');
+  if (!mine.length) { box.innerHTML = ''; return; }
+
+  box.innerHTML = '<h2 style="color:#ff6600;font-size:1.2rem;margin-bottom:14px">Your uploads (' + mine.length + ')</h2>' +
+    mine.map((u,i) => `
+      <div style="background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong style="color:#f0f0f0">${u.icon || '📦'} ${u.title}</strong>
+          <span style="color:#888;font-size:0.82rem;display:block">${u.category}${u.version ? ' · ' + u.version : ''}</span>
+        </div>
+        <button onclick="deleteUpload('${u.id}')"
+          style="background:#660000;color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:0.85rem"
+          aria-label="Delete ${u.title}">🗑 Delete</button>
+      </div>
+    `).join('');
+}
+
+function deleteUpload(id) {
+  if (!confirm('Delete this item?')) return;
+  let all = JSON.parse(localStorage.getItem('accesshub_uploads') || '[]');
+  all = all.filter(u => u.id !== id);
+  localStorage.setItem('accesshub_uploads', JSON.stringify(all));
+  showMyUploads();
+}
+
+showMyUploads();
+
+// Submit upload
 document.getElementById('upload-form').addEventListener('submit', function(e) {
   e.preventDefault();
   const title    = document.getElementById('content-title').value.trim();
@@ -119,39 +151,40 @@ document.getElementById('upload-form').addEventListener('submit', function(e) {
   const desc     = document.getElementById('content-desc').value.trim();
   const url      = document.getElementById('content-url').value.trim();
   const version  = document.getElementById('content-version').value.trim();
+  const iconVal  = document.getElementById('content-icon').value.trim();
   const msg      = document.getElementById('form-msg');
   const btn      = document.getElementById('submit-btn');
 
+  const catIcons = { apps:'📱', games:'🎮', music:'🎵', ebooks:'📚' };
+
   if (!title || !category || !desc || !url) {
-    msg.textContent = 'Vul asseblief alle verpligte velde in.';
+    msg.textContent = 'Please fill in all required fields.';
     msg.className = 'form-message error';
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = 'Besig...';
+  btn.textContent = 'Submitting...';
 
-  // Save to localStorage (in a real app this would go to a server)
-  const uploads = JSON.parse(localStorage.getItem('accesshub_uploads') || '[]');
-  uploads.push({
+  const all = JSON.parse(localStorage.getItem('accesshub_uploads') || '[]');
+  all.push({
     id: 'upload_' + Date.now(),
     title, category, desc,
     downloadUrl: url,
     version,
-    icon: category === 'apps' ? '📱' : category === 'games' ? '🎮' : category === 'music' ? '🎵' : '📚',
+    icon: iconVal || catIcons[category] || '📦',
     free: true,
     uploader: session.name,
     date: new Date().toISOString()
   });
-  localStorage.setItem('accesshub_uploads', JSON.stringify(uploads));
+  localStorage.setItem('accesshub_uploads', JSON.stringify(all));
 
-  msg.textContent = '✅ Dankie, ' + session.name + '! Jou inhoud is ingestuur en sal binnekort verskyn.';
+  msg.textContent = '✅ Done! "' + title + '" is now live on the site.';
   msg.className = 'form-message success';
   btn.disabled = false;
-  btn.textContent = '⬆ Stuur Inhoud In';
-
-  // Reset form
+  btn.textContent = '⬆ Submit Content';
   document.getElementById('upload-form').reset();
+  showMyUploads();
 });
 </script>
 </body>
