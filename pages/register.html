@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registreer — AccessHub</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="form-page">
+
+<a href="#main-content" class="skip-link">Spring na hoofinhoud</a>
+
+<header role="banner">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo" aria-label="Terug na AccessHub tuisblad">
+      <span aria-hidden="true">♿</span>
+      <span class="logo-text">AccessHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="main-content" class="form-container" role="main">
+  <div class="form-box">
+    <h1 class="form-title">✨ Registreer</h1>
+    <p class="form-sub">Skep 'n rekening om inhoud op te laai — apps, musiek, e-boeke en meer.</p>
+
+    <div id="form-msg" class="form-message" role="alert" aria-live="polite"></div>
+
+    <form id="reg-form" novalidate>
+      <div class="form-group">
+        <label for="name" class="form-label">Jou naam</label>
+        <input type="text" id="name" class="form-input" required
+               autocomplete="name" aria-required="true"
+               placeholder="Adrian">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">E-pos adres</label>
+        <input type="email" id="email" class="form-input" required
+               autocomplete="email" aria-required="true"
+               placeholder="jou@epos.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Wagwoord</label>
+        <input type="password" id="password" class="form-input" required
+               autocomplete="new-password" aria-required="true"
+               placeholder="Kies 'n sterk wagwoord"
+               minlength="6">
+        <small style="color:#888;font-size:0.8rem;display:block;margin-top:4px;">Minimum 6 karakters</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password2" class="form-label">Bevestig wagwoord</label>
+        <input type="password" id="password2" class="form-input" required
+               autocomplete="new-password" aria-required="true"
+               placeholder="Herhaal jou wagwoord">
+      </div>
+
+      <button type="submit" class="form-submit" id="submit-btn">
+        Skep Rekening
+      </button>
+    </form>
+
+    <div class="form-footer">
+      Het jy al 'n rekening? <a href="login.html">Meld aan hier</a>
+    </div>
+  </div>
+</main>
+
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <p class="footer-links">
+      <a href="../index.html">← Terug na tuis</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script>
+document.getElementById('reg-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name     = document.getElementById('name').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const password2= document.getElementById('password2').value;
+  const msg      = document.getElementById('form-msg');
+  const btn      = document.getElementById('submit-btn');
+
+  if (!name || !email || !password || !password2) {
+    msg.textContent = 'Vul asseblief alle velde in.';
+    msg.className = 'form-message error';
+    return;
+  }
+  if (password.length < 6) {
+    msg.textContent = 'Wagwoord moet ten minste 6 karakters wees.';
+    msg.className = 'form-message error';
+    return;
+  }
+  if (password !== password2) {
+    msg.textContent = 'Wagwoorde stem nie ooreen nie.';
+    msg.className = 'form-message error';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Besig...';
+
+  const result = Auth.register(name, email, password);
+
+  if (result.ok) {
+    msg.textContent = '✅ Rekening geskep! Welkom, ' + name + '! Jy word aangestuur...';
+    msg.className = 'form-message success';
+    setTimeout(() => { window.location.href = 'upload.html'; }, 1500);
+  } else {
+    msg.textContent = '❌ ' + result.msg;
+    msg.className = 'form-message error';
+    btn.disabled = false;
+    btn.textContent = 'Skep Rekening';
+  }
+});
+</script>
+</body>
+</html>

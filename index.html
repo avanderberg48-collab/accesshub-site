@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AccessHub — Toeganklike Downloads vir Almal</title>
+  <meta name="description" content="Gratis toeganklike apps, speletjies, musiek en e-boeke vir blinde en sigsgestremde gebruikers.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Skip link for screen readers -->
+<a href="#main-content" class="skip-link">Spring na hoofinhoud</a>
+
+<!-- ── HEADER ── -->
+<header role="banner">
+  <div class="header-inner">
+    <div class="site-logo" aria-label="AccessHub tuisblad">
+      <span aria-hidden="true">♿</span>
+      <span class="logo-text">AccessHub</span>
+    </div>
+    <nav role="navigation" aria-label="Hoofnavigasie">
+      <ul class="nav-list">
+        <li><a href="#apps"    class="nav-link">📱 Apps</a></li>
+        <li><a href="#games"   class="nav-link">🎮 Speletjies</a></li>
+        <li><a href="#music"   class="nav-link">🎵 Musiek</a></li>
+        <li><a href="#ebooks"  class="nav-link">📚 E-Boeke</a></li>
+        <li><a href="pages/login.html"    class="nav-link nav-auth">🔑 Inlog</a></li>
+        <li><a href="pages/register.html" class="nav-link nav-auth nav-register">✨ Registreer</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" aria-label="Maak navigasie oop" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" role="banner" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <h1 id="hero-heading">Toeganklike Downloads<br>vir Almal</h1>
+    <p class="hero-sub">Gratis apps, speletjies, musiek en e-boeke — gebou vir blinde en sigsgestremde gebruikers. Geen aanmelding nodig om te laai.</p>
+    <div class="hero-actions">
+      <a href="#apps" class="btn btn-primary" aria-label="Blaai deur alle apps">📱 Blaai Apps</a>
+      <a href="pages/register.html" class="btn btn-secondary" aria-label="Registreer om inhoud op te laai">✨ Laai Inhoud Op</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SEARCH ── -->
+<section class="search-section" aria-label="Soek inhoud">
+  <div class="container">
+    <label for="search-input" class="sr-only">Soek apps, speletjies, musiek of e-boeke</label>
+    <div class="search-box">
+      <input type="search" id="search-input" class="search-input"
+             placeholder="Soek apps, speletjies, musiek, e-boeke..."
+             aria-label="Soek inhoud"
+             oninput="filterContent(this.value)">
+      <button class="search-btn" aria-label="Soek">🔍</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ── -->
+<main id="main-content" role="main">
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" role="region" aria-label="Statistieke">
+    <div class="container stats-inner">
+      <div class="stat"><span class="stat-num" id="stat-apps">12</span><span class="stat-label">Apps</span></div>
+      <div class="stat"><span class="stat-num" id="stat-games">8</span><span class="stat-label">Speletjies</span></div>
+      <div class="stat"><span class="stat-num" id="stat-music">24</span><span class="stat-label">Musiek</span></div>
+      <div class="stat"><span class="stat-num" id="stat-ebooks">15</span><span class="stat-label">E-Boeke</span></div>
+    </div>
+  </div>
+
+  <!-- APPS SECTION -->
+  <section id="apps" class="content-section" aria-labelledby="apps-heading">
+    <div class="container">
+      <h2 id="apps-heading" class="section-heading">📱 Apps</h2>
+      <p class="section-desc">Android apps spesiaal gebou vir blinde en sigsgestremde gebruikers.</p>
+      <div class="cards-grid" id="apps-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- GAMES SECTION -->
+  <section id="games" class="content-section" aria-labelledby="games-heading">
+    <div class="container">
+      <h2 id="games-heading" class="section-heading">🎮 Speletjies</h2>
+      <p class="section-desc">Audio-gebaseerde en toeganklike speletjies vir almal.</p>
+      <div class="cards-grid" id="games-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- MUSIC SECTION -->
+  <section id="music" class="content-section" aria-labelledby="music-heading">
+    <div class="container">
+      <h2 id="music-heading" class="section-heading">🎵 Musiek</h2>
+      <p class="section-desc">Gratis musiek en oudio-inhoud om te laai en te geniet.</p>
+      <div class="cards-grid" id="music-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- EBOOKS SECTION -->
+  <section id="ebooks" class="content-section" aria-labelledby="ebooks-heading">
+    <div class="container">
+      <h2 id="ebooks-heading" class="section-heading">📚 E-Boeke</h2>
+      <p class="section-desc">E-boeke en tekste in toeganklike formate.</p>
+      <div class="cards-grid" id="ebooks-grid" role="list"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <p class="footer-brand">♿ <strong>AccessHub</strong> — Toeganklik vir Almal</p>
+    <p class="footer-links">
+      <a href="pages/login.html">Inlog</a> ·
+      <a href="pages/register.html">Registreer</a> ·
+      <a href="pages/upload.html">Laai Op</a>
+    </p>
+    <p class="footer-note">Alle inhoud word gratis aangebied. Laai af sonder om aan te meld.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
